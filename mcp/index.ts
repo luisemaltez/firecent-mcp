@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import {
-  createServer,
+  createServer as httpCreateServer,
   type IncomingMessage,
   type ServerResponse,
 } from "node:http";
@@ -65,8 +65,8 @@ function createHtmlResponse(): string {
 `.trim();
 }
 
-function createServer() {
-  const httpServer = createServer(
+function startHttpServer() {
+  const server = httpCreateServer(
     async (req: IncomingMessage, res: ServerResponse) => {
       // Normalize URL
       const url = req.url ?? "/";
@@ -93,13 +93,12 @@ function createServer() {
         }
 
         try {
-          const server = buildMcpServer(apiToken);
+          const mcpServer = buildMcpServer(apiToken);
           const transport = new StreamableHTTPServerTransport({
-            // Allow sessionIdGenerator to be undefined for simplicity
-            // sessionIdGenerator: undefined,
+            // sessionIdGenerator can be left undefined
           });
 
-          await server.connect(transport);
+          await mcpServer.connect(transport);
           await transport.handleRequest(req, res);
           return;
         } catch (err) {
@@ -121,16 +120,16 @@ function createServer() {
     }
   );
 
-  return httpServer;
+  return server;
 }
 
 // Start server
 const port = Number(process.env.PORT) || 3000;
 const host = process.env.HOST || "0.0.0.0";
 
-const server = createServer();
+const httpServer = startHttpServer();
 
-server.listen(port, host, () => {
+httpServer.listen(port, host, () => {
   console.log(`🚀 Firecent MCP Server corriendo en http://${host}:${port}`);
   console.log(`   Health check: GET http://${host}:${port}/`);
   console.log(`   MCP endpoint: POST http://${host}:${port}/mcp`);
