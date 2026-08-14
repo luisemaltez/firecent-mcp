@@ -1,0 +1,22 @@
+{
+  "name": "firecent-mcp",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --watch mcp/index.ts",
+    "start": "bun mcp/index.ts",
+    "mcp:prod": "bun mcp/index.ts",
+    "ts": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  }
+}
