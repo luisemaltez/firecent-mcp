@@ -63,6 +63,7 @@ export const CreateAccountInputSchema = z
     excludeFromStats: z.boolean().optional(),
     isActive: z.boolean().optional().describe("Si la cuenta está activa"),
     archived: z.boolean().optional().describe("Si la cuenta está archivada"),
+    userId: z.string().describe("ID del usuario de la cuenta"),
     initialAmount: z
       .number()
       .int()
